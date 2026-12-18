@@ -1,0 +1,88 @@
+{
+  "name": "AI-Powered Property Recommendations",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.2,
+      "position": [
+        120,
+        200
+      ],
+      "id": "",
+      "name": "Anthropic Chat Model",
+      "credentials": {
+        "anthropicApi": {
+          "id": "",
+          "name": ""
+        }
+      }
+    },
+    {
+      "parameters": {
+        "agent": "sqlAgent",
+        "promptType": "define",
+        "text": "=You are an SQL expert responsible for querying a real estate database...",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        120,
+        0
+      ],
+      "id": "",
+      "name": "MLS Property Finder",
+      "credentials": {
+        "postgres": {
+          "id": "",
+          "name": ""
+        }
+      }
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        }
+      },
+      "type": "@n8n/n8n-nodes-manualtrigger.manualTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        120,
+        460
+      ],
+      "id": "",
+      "name": "Manual Trigger"
+    }
+  ],
+  "pinData": {},
+  "meta": {
+    "instanceId": "abc123",
+    "flowName": "AI-Powered Property Recommendations"
+  },
+  "connections": {
+    "Anthropic Chat Model": {
+      "main": [
+        [
+          {
+            "node": "MLS Property Finder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual Trigger": {
+      "main": []
+    }
+  },
+  "active": false,
+  "id": "property-recommendations-workflow"
+}
