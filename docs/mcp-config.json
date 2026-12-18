@@ -1,0 +1,105 @@
+{
+  "name": "AI-Agent-Workflows-MCP",
+  "version": "1.0.0",
+  "description": "MCP configuration for AI Agent Templates - n8n workflow automation suite",
+  
+  "workflows": {
+    "property_research": [
+      "AI Powered Property Recommendations.json",
+      "bulk_property_research_by_zip_code_workflow.json",
+      "property_image_analysis_and_investment_scoring_workflow.json"
+    ],
+    "email_outreach": [
+      "ai-b2b-email-outreach.json",
+      "ai-recruiter-email-outreach.json"
+    ],
+    "whatsapp_chatbots": [
+      "whatsapp-n8n-basic-integration.json",
+      "whatsapp-n8n-ai-features.json",
+      "whatsapp-chatbot-memory-n8n-supabase.json"
+    ],
+    "browser_voice": [
+      "BrowserAgentWorkflow.json",
+      "vapi-prompt.txt"
+    ],
+    "specialized": [
+      "ai-video-factory.json",
+      "Make-Daily-Job-Collector.json",
+      "mcp-n8n-local-setup-tavli-ai-workflow.json",
+      "creatomate-source-editor.json",
+      "n8n-intro-workflow-template.json",
+      "Real Estate - Lead Qualification Workflow.json"
+    ]
+  },
+
+  "recommended_mcp_servers": {
+    "github": {
+      "enabled": true,
+      "purpose": "Version control and issue tracking for workflow customizations",
+      "key_tools": ["create_or_update_file", "list_issues", "search_code"]
+    },
+    "playwright": {
+      "enabled": true,
+      "purpose": "Browser automation and web testing",
+      "key_tools": ["browser_navigate", "browser_click", "browser_take_screenshot"]
+    },
+    "rea": {
+      "enabled": true,
+      "purpose": "Deep analysis of native apps, games, and websites",
+      "key_tools": ["inspect_web_page", "analyze_javascript_application"]
+    },
+    "duckduckgo_search": {
+      "enabled": true,
+      "purpose": "Web research and information gathering",
+      "key_tools": ["duckduckgo_web_search"]
+    },
+    "voice_studio": {
+      "enabled": true,
+      "purpose": "Text-to-speech, voice cloning, and transcription",
+      "key_tools": ["generate_speech", "transcribe", "list_voices"]
+    }
+  },
+
+  "workflow_categories": {
+    "property_research": {
+      "recommended_mcp": ["github", "playwright"],
+      "use_cases": [
+        "Track property data sources in GitHub",
+        "Web scrape market trends with Playwright"
+      ]
+    },
+    "email_outreach": {
+      "recommended_mcp": ["github", "voice_studio"],
+      "use_cases": [
+        "Version control email templates",
+        "Generate voice notifications for follow-ups"
+      ]
+    },
+    "whatsapp_chatbots": {
+      "recommended_mcp": ["playwright", "rea"],
+      "use_cases": [
+        "Test chat interfaces with Playwright",
+        "Analyze chatbot behavior with REA"
+      ]
+    },
+    "browser_voice": {
+      "recommended_mcp": ["playwright", "voice_studio"],
+      "use_cases": [
+        "Browser automation tasks",
+        "Voice AI integration and testing"
+      ]
+    }
+  },
+
+  "installation_commands": {
+    "github_mcp": "bionic_tool(name=\"GitHub\", tool_name=\"get_me\")",
+    "playwright_mcp": "bionic_tool(name=\"playwright\", tool_name=\"browser_navigate\", params_json='{\"url\": \"http://localhost:3000\"}')",
+    "voice_studio_mcp": "bionic_tool(name=\"voice studio\", tool_name=\"check_health\")"
+  },
+
+  "documentation_files": {
+    "skill_guide": "docs/SKILL.md",
+    "mcp_setup": "docs/MCP_SETUP.md", 
+    "quick_start": "docs/QUICK_START.md"
+  }
+}
